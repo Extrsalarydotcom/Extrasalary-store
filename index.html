@@ -1,227 +1,555 @@
-<!-- Extrasalary Store: Nifty 50 5m Opening Backtest Tracker Product Card -->
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Extrasalary Store — Nifty 50 5m Opening Backtest Tracker</title>
+  <meta name="description" content="Automated Google Sheets Nifty 50 5m Opening Backtest Tracker by Extrasalary Dotcom (www.exsalary.com). Instant digital delivery." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  .es-product-card {
-    font-family: 'Poppins', sans-serif;
-    max-width: 960px;
-    margin: 24px auto;
-    background: #F8FAFC;
-    border: 1px solid #E2E8F0;
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 10px 30px rgba(3, 75, 117, 0.08);
-    color: #0B132B;
-  }
-
-  .es-card-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.35fr;
-    gap: 28px;
-    padding: 28px;
-    align-items: center;
-  }
-
-  @media (max-width: 768px) {
-    .es-card-grid {
-      grid-template-columns: 1fr;
-      padding: 20px;
+  <style>
+    * {
+      box-sizing: border-box;
     }
-  }
 
-  .es-cover-box {
-    background: linear-gradient(145deg, #E2E8F0 0%, #F1F5F9 100%);
-    border-radius: 12px;
-    padding: 16px;
-    text-align: center;
-  }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #EEF2F6;
+      color: #0B132B;
+    }
 
-  .es-cover-box img {
-    width: 100%;
-    max-width: 340px;
-    height: auto;
-    border-radius: 10px;
-    display: block;
-    margin: 0 auto;
-    box-shadow: 0 12px 24px rgba(11, 19, 43, 0.14);
-  }
+    /* Top Store Navigation Bar */
+    .es-navbar {
+      background: #0B132B;
+      color: #FFFFFF;
+      padding: 14px 24px;
+      border-bottom: 3px solid #10B981;
+    }
 
-  .es-badge-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
+    .es-nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
 
-  .es-badge-red {
-    background: #EF4444;
-    color: #FFFFFF;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 4px 12px;
-    border-radius: 999px;
-    letter-spacing: 0.3px;
-  }
+    .es-brand {
+      font-size: 20px;
+      font-weight: 800;
+      text-decoration: none;
+      letter-spacing: 0.2px;
+    }
 
-  .es-badge-blue {
-    background: #034B75;
-    color: #FFFFFF;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 4px 12px;
-    border-radius: 999px;
-  }
+    .es-brand-green {
+      color: #10B981;
+    }
 
-  .es-title {
-    font-size: 24px;
-    font-weight: 700;
-    color: #034B75;
-    margin: 0 0 8px 0;
-    line-height: 1.3;
-  }
+    .es-brand-red {
+      color: #EF4444;
+    }
 
-  .es-subtitle {
-    font-size: 14px;
-    color: #334155;
-    margin: 0 0 16px 0;
-    line-height: 1.6;
-  }
+    .es-brand-tag {
+      font-size: 12px;
+      font-weight: 500;
+      color: #CBD5E1;
+      margin-left: 6px;
+    }
 
-  .es-feature-list {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 20px 0;
-    display: grid;
-    gap: 8px;
-    font-size: 13.5px;
-    color: #1E293B;
-  }
+    .es-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+    }
 
-  .es-feature-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    line-height: 1.5;
-  }
+    .es-nav-links a {
+      color: #E2E8F0;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
 
-  .es-check {
-    color: #10B981;
-    font-weight: 700;
-    flex-shrink: 0;
-  }
+    .es-nav-links a:hover {
+      color: #10B981;
+    }
 
-  .es-cta-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 16px;
-  }
+    /* Main Container */
+    .es-container {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 14px;
+    }
 
-  .es-btn-primary {
-    display: inline-block;
-    background: #10B981;
-    color: #FFFFFF;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 14px;
-    padding: 12px 22px;
-    border-radius: 10px;
-    transition: background 0.2s ease;
-  }
+    /* Product Card */
+    .es-product-card {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(3, 75, 117, 0.08);
+    }
 
-  .es-btn-primary:hover {
-    background: #059669;
-  }
+    .es-card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 28px;
+      padding: 28px;
+      align-items: center;
+    }
 
-  .es-btn-secondary {
-    display: inline-block;
-    background: #0277BD;
-    color: #FFFFFF;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 14px;
-    padding: 12px 20px;
-    border-radius: 10px;
-    transition: background 0.2s ease;
-  }
+    @media (max-width: 768px) {
+      .es-card-grid {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+    }
 
-  .es-btn-secondary:hover {
-    background: #034B75;
-  }
+    .es-cover-box {
+      background: linear-gradient(145deg, #E2E8F0 0%, #F1F5F9 100%);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+    }
 
-  .es-social-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-    font-size: 12.5px;
-    padding-top: 12px;
-    border-top: 1px solid #E2E8F0;
-  }
+    .es-cover-box img {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto;
+      box-shadow: 0 12px 24px rgba(11, 19, 43, 0.14);
+    }
 
-  .es-social-bar a {
-    color: #034B75;
-    text-decoration: none;
-    font-weight: 600;
-  }
+    .es-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
 
-  .es-social-bar a:hover {
-    text-decoration: underline;
-  }
+    .es-badge-red {
+      background: #EF4444;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+    }
 
-  .es-disclaimer {
-    background: #0B132B;
-    color: #CBD5E1;
-    font-size: 11.5px;
-    padding: 12px 28px;
-    line-height: 1.5;
-  }
-</style>
+    .es-badge-blue {
+      background: #034B75;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
 
-<div class="es-product-card">
-  <div class="es-card-grid">
-    <!-- Left: 3D Book Cover Image -->
-    <div class="es-cover-box">
-      <!-- अपलोड की गई अपनी 3D कवर इमेज का फ़ाइल नाम या URL यहाँ लगाएं -->
-      <img src="nifty-50-5m-backtest-cover.png.png" alt="Nifty 50 5m Opening Backtest Tracker 3D Cover" />
+    .es-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #034B75;
+      margin: 0 0 8px 0;
+      line-height: 1.3;
+    }
+
+    .es-subtitle {
+      font-size: 14px;
+      color: #334155;
+      margin: 0 0 16px 0;
+      line-height: 1.6;
+    }
+
+    .es-feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 20px 0;
+      display: grid;
+      gap: 9px;
+      font-size: 13.5px;
+      color: #1E293B;
+    }
+
+    .es-feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.5;
+    }
+
+    .es-check {
+      color: #10B981;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .es-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .es-btn-primary {
+      display: inline-block;
+      background: #10B981;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 13px 22px;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .es-btn-primary:hover {
+      background: #059669;
+      transform: translateY(-1px);
+    }
+
+    .es-btn-secondary {
+      display: inline-block;
+      background: #0277BD;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 13px 20px;
+      border-radius: 10px;
+      transition: background 0.2s ease;
+    }
+
+    .es-btn-secondary:hover {
+      background: #034B75;
+    }
+
+    .es-social-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12.5px;
+      padding-top: 12px;
+      border-top: 1px solid #E2E8F0;
+    }
+
+    .es-social-bar a {
+      color: #034B75;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .es-social-bar a:hover {
+      text-decoration: underline;
+    }
+
+    /* 3-Step Delivery Strip */
+    .es-steps-bar {
+      background: #FFFFFF;
+      border-top: 1px solid #E2E8F0;
+      padding: 18px 28px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .es-steps-bar {
+        grid-template-columns: 1fr;
+        padding: 16px 20px;
+      }
+    }
+
+    .es-step-item {
+      background: #F1F5F9;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #1E293B;
+    }
+
+    .es-step-item strong {
+      display: block;
+      color: #034B75;
+      margin-bottom: 2px;
+      font-size: 13px;
+    }
+
+    /* Disclaimer & Terms Footer */
+    .es-disclaimer {
+      background: #0B132B;
+      color: #CBD5E1;
+      font-size: 11.5px;
+      padding: 14px 28px;
+      line-height: 1.6;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .es-tc-trigger {
+      background: none;
+      border: 1px solid #475569;
+      color: #38BDF8;
+      font-family: 'Poppins', sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .es-tc-trigger:hover {
+      background: #1E293B;
+      border-color: #38BDF8;
+    }
+
+    /* Terms & Conditions Popup Modal */
+    .es-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 19, 43, 0.75);
+      z-index: 9999;
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .es-modal-overlay.active {
+      display: flex;
+    }
+
+    .es-modal-box {
+      background: #FFFFFF;
+      color: #1E293B;
+      max-width: 620px;
+      width: 100%;
+      max-height: 85vh;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .es-modal-header {
+      background: #034B75;
+      color: #FFFFFF;
+      padding: 16px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .es-modal-header h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .es-modal-close {
+      background: none;
+      border: none;
+      color: #FFFFFF;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+
+    .es-modal-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .es-modal-body h4 {
+      color: #034B75;
+      margin: 14px 0 4px 0;
+      font-size: 13.5px;
+    }
+
+    .es-modal-body h4:first-child {
+      margin-top: 0;
+    }
+
+    .es-modal-body p {
+      margin: 0 0 10px 0;
+      color: #334155;
+    }
+
+    .es-modal-footer {
+      padding: 12px 22px;
+      background: #F1F5F9;
+      border-top: 1px solid #E2E8F0;
+      text-align: right;
+    }
+
+    .es-modal-ok {
+      background: #034B75;
+      color: #FFFFFF;
+      border: none;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 8px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .es-modal-ok:hover {
+      background: #0277BD;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Brand Header -->
+  <header class="es-navbar">
+    <div class="es-nav-inner">
+      <a class="es-brand" href="https://www.exsalary.com" target="_blank" rel="noopener">
+        <span class="es-brand-green">Extrasalary</span><span class="es-brand-red">Dotcom</span>
+        <span class="es-brand-tag">| Digital Trading Store</span>
+      </a>
+      <nav class="es-nav-links">
+        <a href="https://www.exsalary.com" target="_blank" rel="noopener">Blog & Tools</a>
+        <a href="https://www.youtube.com/@extrasalarydotcom" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://t.me/extrasalarydotcom" target="_blank" rel="noopener">Telegram</a>
+        <a href="mailto:supportextrasalarydotcom@gmail.com">Support</a>
+      </nav>
     </div>
+  </header>
 
-    <!-- Right: Product Details & Force-Copy CTA -->
-    <div>
-      <div class="es-badge-row">
-        <span class="es-badge-red">100% READY • NO FORMULAS</span>
-        <span class="es-badge-blue">GOOGLE SHEETS EDITION</span>
+  <!-- Main Store Content -->
+  <main class="es-container">
+    <div class="es-product-card">
+      <div class="es-card-grid">
+        <!-- Left: 3D Book Cover Image -->
+        <div class="es-cover-box">
+          <img src="nifty-50-5m-backtest-cover.png" alt="Nifty 50 5m Opening Backtest Tracker 3D Cover" />
+        </div>
+
+        <!-- Right: Product Details & Razorpay CTA -->
+        <div>
+          <div class="es-badge-row">
+            <span class="es-badge-red">100% READY • NO FORMULAS</span>
+            <span class="es-badge-blue">GOOGLE SHEETS EDITION</span>
+          </div>
+
+          <h1 class="es-title">Nifty 50 5m Opening Backtest Tracker</h1>
+          <p class="es-subtitle">
+            कोई फॉर्मूला लगाने की ज़रूरत नहीं — यह एक रेडी-टू-यूज़ Google Sheet है। सिर्फ अपना Nifty 50 5m कैंडल डेटा डालें, पूरा एनालिसिस और 12-महीनों का डैशबोर्ड अपने आप तैयार हो जाएगा!
+          </p>
+
+          <ul class="es-feature-list">
+            <li><span class="es-check">✔</span> <span><strong>ऑटो प्री-मार्केट डेटा:</strong> तारीख डालते ही PDC, PDH, PDL और Expected Day Range अपने आप आते हैं।</span></li>
+            <li><span class="es-check">✔</span> <span><strong>09:30 (5m) कैंडल एनालिसिस:</strong> Gap Points (+/-), Candle Pattern (Marubozu, Hammer, Doji) और Setup Signal ऑटो-डिटेक्ट होते हैं।</span></li>
+            <li><span class="es-check">✔</span> <span><strong>स्मार्ट गलती-रोधी अलर्ट:</strong> गलत OHLC या गलत Stop-Loss डालने पर तुरंत लाल रंग में चेतावनी (⚠️ INVALID SL / OHLC) मिलती है।</span></li>
+            <li><span class="es-check">✔</span> <span><strong>12 महीने + Yearly Summary डैशबोर्ड:</strong> Win Rate %, Net Points, Mon–Fri और Rule Discipline रिपोर्ट एक ही जगह।</span></li>
+          </ul>
+
+          <div class="es-cta-group">
+            <a class="es-btn-primary" href="https://rzp.io/rzp/2fQGvocq" target="_blank" rel="noopener">
+              🛒 अभी खरीदें — Instant Google Sheet Access
+            </a>
+            <a class="es-btn-secondary" href="https://www.exsalary.com" target="_blank" rel="noopener">
+              📖 उपयोग गाइड पढ़ें (exsalary.com)
+            </a>
+          </div>
+
+          <div class="es-social-bar">
+            <a href="https://www.youtube.com/@extrasalarydotcom" target="_blank" rel="noopener">▶ YouTube (@extrasalarydotcom)</a>
+            <a href="https://t.me/extrasalarydotcom" target="_blank" rel="noopener">✈ Telegram</a>
+            <a href="https://whatsapp.com/channel/extrasalarydotcom" target="_blank" rel="noopener">💬 WhatsApp</a>
+            <a href="mailto:supportextrasalarydotcom@gmail.com">✉️ supportextrasalarydotcom@gmail.com</a>
+          </div>
+        </div>
       </div>
 
-      <h2 class="es-title">Nifty 50 5m Opening Backtest Tracker</h2>
-      <p class="es-subtitle">
-        कोई फॉर्मूला लगाने की ज़रूरत नहीं — यह एक रेडी-टू-यूज़ Google Sheet है। सिर्फ अपना Nifty 50 5m कैंडल डेटा डालें, पूरा एनालिसिस और 12-महीनों का डैशबोर्ड अपने आप तैयार हो जाएगा!
-      </p>
-
-      <ul class="es-feature-list">
-        <li><span class="es-check">✔</span> <span><strong>ऑटो प्री-मार्केट डेटा:</strong> तारीख डालते ही PDC, PDH, PDL और Expected Day Range अपने आप आते हैं।</span></li>
-        <li><span class="es-check">✔</span> <span><strong>09:30 (5m) कैंडल एनालिसिस:</strong> Gap Points (+/-), Candle Pattern (Marubozu, Hammer, Doji) और Setup Signal ऑटो-डिटेक्ट होते हैं।</span></li>
-        <li><span class="es-check">✔</span> <span><strong>स्मार्ट गलती-रोधी अलर्ट:</strong> गलत OHLC या गलत Stop-Loss डालने पर तुरंत लाल रंग में चेतावनी (⚠️ INVALID SL / OHLC) मिलती है।</span></li>
-        <li><span class="es-check">✔</span> <span><strong>12 महीने + Yearly Summary डैशबोर्ड:</strong> Win Rate %, Net Points, Mon–Fri और Rule Discipline रिपोर्ट एक ही जगह।</span></li>
-      </ul>
-
-      <div class="es-cta-group">
-        <a class="es-btn-primary" href="https://docs.google.com/spreadsheets/d/1jiSDwIQ_kCSTXNXHtb1YYrJ1NSOrzzfIIC7y9GBUMU4/copy" target="_blank" rel="noopener">
-          📥 Make a Copy (Google Sheet प्राप्त करें)
-        </a>
-        <a class="es-btn-secondary" href="https://www.exsalary.com" target="_blank" rel="noopener">
-          📖 उपयोग गाइड पढ़ें (exsalary.com)
-        </a>
+      <!-- How Delivery Works Strip -->
+      <div class="es-steps-bar">
+        <div class="es-step-item">
+          <strong>1️⃣ सुरक्षित पेमेंट करें</strong>
+          Razorpay के ज़रिए UPI, Card या NetBanking से पेमेंट पूरा करें।
+        </div>
+        <div class="es-step-item">
+          <strong>2️⃣ तुरंत ऑटो-रीडायरेक्ट</strong>
+          पेमेंट होते ही आप सीधे Google Sheet के "Make a copy" पेज पर पहुँच जाएंगे।
+        </div>
+        <div class="es-step-item">
+          <strong>3️⃣ अपनी Drive में सेव करें</strong>
+          "Make a copy" दबाकर अपनी निजी कॉपी बनाएं और रोज़ डेटा भरें।
+        </div>
       </div>
 
-      <div class="es-social-bar">
-        <a href="https://www.youtube.com/@extrasalarydotcom" target="_blank" rel="noopener">▶ YouTube (@extrasalarydotcom)</a>
-        <a href="https://t.me/extrasalarydotcom" target="_blank" rel="noopener">✈ Telegram</a>
-        <a href="https://whatsapp.com/channel/extrasalarydotcom" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <!-- Disclaimer & Terms Trigger -->
+      <div class="es-disclaimer">
+        <span>
+          Disclaimer: For educational, journaling, and personal backtesting purposes only. Extrasalary Dotcom (exsalary.com) is not SEBI-registered. Market investments and trading are subject to market risks.
+        </span>
+        <button type="button" class="es-tc-trigger" onclick="openEsTcModal()">
+          📜 Terms & Conditions
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Terms & Conditions Popup Modal -->
+  <div id="esTcModal" class="es-modal-overlay" onclick="if(event.target === this) closeEsTcModal()">
+    <div class="es-modal-box" role="dialog" aria-modal="true" aria-labelledby="esTcTitle">
+      <div class="es-modal-header">
+        <h3 id="esTcTitle">Terms & Conditions — Extrasalary Dotcom</h3>
+        <button type="button" class="es-modal-close" aria-label="Close" onclick="closeEsTcModal()">&times;</button>
+      </div>
+      <div class="es-modal-body">
+        <h4>1. Digital Product & Instant Delivery</h4>
+        <p>"Nifty 50 5m Opening Backtest Tracker" is a digital spreadsheet tool (Google Sheets template). Upon successful payment via Razorpay, you receive instant access to make your own private copy on Google Drive. No physical item is shipped.</p>
+
+        <h4>2. Educational Purpose & SEBI Disclaimer</h4>
+        <p>This spreadsheet tool is created strictly for educational, personal journaling, and historical backtesting purposes only. Extrasalary Dotcom (www.exsalary.com) is NOT a SEBI-registered investment advisor or research analyst. Stock market trading and investments are subject to market risks.</p>
+
+        <h4>3. Strict No-Refund Policy (Digital Goods)</h4>
+        <p>Due to the digital nature of this product and instant access upon purchase, all sales are final. No refunds, returns, or cancellations will be issued once payment is completed.</p>
+
+        <h4>4. Single-User Personal License</h4>
+        <p>Your purchase grants a non-transferable, single-user license for personal use only. Re-selling, redistributing, or publicly sharing the template link is strictly prohibited.</p>
+
+        <h4>5. Customer Support</h4>
+        <p>For any technical assistance or access issues, please email us at <strong>supportextrasalarydotcom@gmail.com</strong> with your Razorpay payment receipt ID.</p>
+      </div>
+      <div class="es-modal-footer">
+        <button type="button" class="es-modal-ok" onclick="closeEsTcModal()">I Understand / Close</button>
       </div>
     </div>
   </div>
 
-  <div class="es-disclaimer">
-    Disclaimer: For educational, journaling, and personal backtesting purposes only. Extrasalary Dotcom (exsalary.com) is not SEBI-registered. Market investments and trading are subject to market risks.
-  </div>
-</div>
+  <script>
+    function openEsTcModal() {
+      document.getElementById('esTcModal').classList.add('active');
+    }
+    function closeEsTcModal() {
+      document.getElementById('esTcModal').classList.remove('active');
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeEsTcModal();
+    });
+  </script>
+
+</body>
+</html>
