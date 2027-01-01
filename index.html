@@ -2398,152 +2398,181 @@
       }
     });
   </script>
-<!-- Happy New Year 2027 Click Popup Start -->
+<!-- Year-Round Professional Smart Announcement Bar Start -->
 <style>
-  #ny2027-overlay {
-    display: none;
+  #ex-smart-bar {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(15, 23, 42, 0.8);
-    backdrop-filter: blur(4px);
-    z-index: 99999;
-    justify-content: center;
-    align-items: center;
-    padding: 15px;
-  }
-
-  #ny2027-box {
+    bottom: 16px;
+    right: 16px;
+    left: 16px;
+    max-width: 680px;
+    margin: 0 auto;
     background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-    border: 2px solid #10b981;
-    border-radius: 16px;
-    max-width: 420px;
-    width: 100%;
-    padding: 28px 22px;
-    text-align: center;
-    color: #ffffff;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-    position: relative;
-    animation: popScale 0.3s ease-out;
+    border: 1px solid #334155;
+    border-left: 4px solid #22c55e;
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    z-index: 9999;
+    font-family: system-ui, -apple-system, sans-serif;
+    transition: all 0.4s ease;
+    animation: exSlideUp 0.5s ease-out, exPulseBorder 3.5s ease-in-out 1;
   }
 
-  @keyframes popScale {
-    from { transform: scale(0.8); opacity: 0; }
-    to { transform: scale(1); opacity: 1; }
+  @keyframes exSlideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
   }
 
-  #ny2027-close {
-    position: absolute;
-    top: 10px;
-    right: 14px;
-    background: transparent;
-    border: none;
-    color: #94a3b8;
-    font-size: 26px;
-    cursor: pointer;
-    line-height: 1;
+  @keyframes exPulseBorder {
+    0%, 100% { box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); }
+    50% { box-shadow: 0 0 22px rgba(34, 197, 94, 0.55); border-color: #22c55e; }
   }
 
-  #ny2027-close:hover {
-    color: #ef4444;
+  .ex-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    line-height: 1.4;
   }
 
-  .ny2027-badge {
-    display: inline-block;
-    background: rgba(16, 185, 129, 0.15);
-    color: #34d399;
-    padding: 4px 12px;
-    border-radius: 20px;
-    font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 10px;
+  .ex-live-dot {
+    width: 9px;
+    height: 9px;
+    background: #22c55e;
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow: 0 0 8px #22c55e;
   }
 
-  #ny2027-box h2 {
-    margin: 6px 0 10px;
-    font-size: 24px;
+  .ex-bar-title {
+    font-weight: 700;
     color: #fbbf24;
+    display: block;
+    font-size: 13px;
   }
 
-  #ny2027-box p {
-    font-size: 14px;
-    line-height: 1.6;
-    color: #e2e8f0;
-    margin-bottom: 20px;
+  .ex-bar-sub {
+    color: #cbd5e1;
+    font-size: 12.5px;
   }
 
-  .ny2027-brand {
-    font-weight: bold;
-    font-size: 15px;
-    margin-bottom: 16px;
+  .ex-bar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
   }
 
-  #ny2027-btn {
+  .ex-bar-cta {
     background: #10b981;
     color: #ffffff;
-    border: none;
-    padding: 10px 24px;
-    border-radius: 8px;
-    font-size: 15px;
+    text-decoration: none;
+    padding: 7px 13px;
+    border-radius: 7px;
+    font-size: 12.5px;
     font-weight: 600;
-    cursor: pointer;
+    white-space: nowrap;
     transition: background 0.2s;
   }
 
-  #ny2027-btn:hover {
+  .ex-bar-cta:hover {
     background: #059669;
+  }
+
+  #ex-bar-close {
+    background: rgba(255, 255, 255, 0.08);
+    border: none;
+    color: #94a3b8;
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #ex-bar-close:hover {
+    color: #ef4444;
+    background: rgba(239, 68, 68, 0.15);
+  }
+
+  @media (max-width: 540px) {
+    #ex-smart-bar {
+      flex-direction: column;
+      align-items: flex-start;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+    }
+    .ex-bar-actions {
+      width: 100%;
+      justify-content: space-between;
+    }
   }
 </style>
 
-<div id="ny2027-overlay">
-  <div id="ny2027-box">
-    <button id="ny2027-close" aria-label="Close">&times;</button>
-    <div class="ny2027-badge">🎉 नव वर्ष की हार्दिक शुभकामनाएँ 🎉</div>
-    <h2>Happy New Year 2027!</h2>
-    <p>
-      नया साल आपके ट्रेडिंग और निवेश के सफ़र में ढेर सारी सफलता, अनुशासन और मुनाफ़ा लेकर आए।
-    </p>
-    <div class="ny2027-brand">
-      — <span style="color:#22c55e;">Extrasalary</span><span style="color:#ef4444;">Dotcom</span> परिवार
+<div id="ex-smart-bar">
+  <div class="ex-bar-left">
+    <span class="ex-live-dot"></span>
+    <div>
+      <span class="ex-bar-title" id="ex-dynamic-greet">Welcome to ExtrasalaryDotcom Store</span>
+      <span class="ex-bar-sub">
+        ⚡ Instant Digital Delivery • Ready-to-Use Trading Trackers &amp; Blueprints
+      </span>
     </div>
-    <button id="ny2027-btn">धन्यवाद! आगे बढ़ें</button>
+  </div>
+  <div class="ex-bar-actions">
+    <a href="https://www.exsalary.com" target="_blank" rel="noopener" class="ex-bar-cta">
+      Free Tools &amp; Blog ↗
+    </a>
+    <button id="ex-bar-close" title="Close">&times;</button>
   </div>
 </div>
 
 <script>
   document.addEventListener("DOMContentLoaded", function () {
-    const overlay = document.getElementById("ny2027-overlay");
-    const closeBtn = document.getElementById("ny2027-close");
-    const okBtn = document.getElementById("ny2027-btn");
-    let popupShown = false;
+    const greetEl = document.getElementById("ex-dynamic-greet");
+    const barEl = document.getElementById("ex-smart-bar");
+    const closeBtn = document.getElementById("ex-bar-close");
 
-    // पेज पर कहीं भी पहली बार क्लिक करने पर पॉप-अप खुलेगा
-    document.addEventListener("click", function () {
-      if (!popupShown) {
-        overlay.style.display = "flex";
-        popupShown = true;
-      }
-    });
+    // समय और दिन के हिसाब से ऑटोमैटिक प्रोफेशनल मैसेज (पूरे 365 दिन चलेगा)
+    const now = new Date();
+    const hour = now.getHours();
+    const day = now.getDay(); // 0 = Sunday, 6 = Saturday
+    let greeting = "Welcome Traders!";
 
-    // पॉप-अप बंद करने का फंक्शन
-    function closePopup(e) {
-      e.stopPropagation();
-      overlay.style.display = "none";
+    if (hour >= 5 && hour < 12) {
+      greeting = "☀️ Good Morning Traders — Plan Your Trades with Discipline";
+    } else if (hour >= 12 && hour < 17) {
+      greeting = "📈 Good Afternoon — Backtest & Track Every Setup Smartly";
+    } else {
+      greeting = "🌙 Good Evening — Review Today's Journal & Prepare for Tomorrow";
     }
 
-    closeBtn.addEventListener("click", closePopup);
-    okBtn.addEventListener("click", closePopup);
+    if (day === 0 || day === 6) {
+      greeting = "📊 Weekend Backtest Mode — Upgrade Your Trading Edge";
+    }
 
-    // बाहर काले हिस्से पर क्लिक करने से भी बंद हो जाए
-    overlay.addEventListener("click", function (e) {
-      if (e.target === overlay) {
-        overlay.style.display = "none";
-      }
-    });
+    if (greetEl) {
+      greetEl.innerHTML = greeting + ' | <span style="color:#22c55e;">Extrasalary</span><span style="color:#ef4444;">Dotcom</span>';
+    }
+
+    if (closeBtn && barEl) {
+      closeBtn.addEventListener("click", function () {
+        barEl.style.display = "none";
+      });
+    }
   });
 </script>
-<!-- Happy New Year 2027 Click Popup End -->
+<!-- Year-Round Professional Smart Announcement Bar End -->
 </body>
 </html>
