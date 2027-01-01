@@ -2398,6 +2398,152 @@
       }
     });
   </script>
+<!-- Happy New Year 2027 Click Popup Start -->
+<style>
+  #ny2027-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(4px);
+    z-index: 99999;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+  }
 
+  #ny2027-box {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    border: 2px solid #10b981;
+    border-radius: 16px;
+    max-width: 420px;
+    width: 100%;
+    padding: 28px 22px;
+    text-align: center;
+    color: #ffffff;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    position: relative;
+    animation: popScale 0.3s ease-out;
+  }
+
+  @keyframes popScale {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  #ny2027-close {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 26px;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  #ny2027-close:hover {
+    color: #ef4444;
+  }
+
+  .ny2027-badge {
+    display: inline-block;
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  #ny2027-box h2 {
+    margin: 6px 0 10px;
+    font-size: 24px;
+    color: #fbbf24;
+  }
+
+  #ny2027-box p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #e2e8f0;
+    margin-bottom: 20px;
+  }
+
+  .ny2027-brand {
+    font-weight: bold;
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+
+  #ny2027-btn {
+    background: #10b981;
+    color: #ffffff;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  #ny2027-btn:hover {
+    background: #059669;
+  }
+</style>
+
+<div id="ny2027-overlay">
+  <div id="ny2027-box">
+    <button id="ny2027-close" aria-label="Close">&times;</button>
+    <div class="ny2027-badge">🎉 नव वर्ष की हार्दिक शुभकामनाएँ 🎉</div>
+    <h2>Happy New Year 2027!</h2>
+    <p>
+      नया साल आपके ट्रेडिंग और निवेश के सफ़र में ढेर सारी सफलता, अनुशासन और मुनाफ़ा लेकर आए।
+    </p>
+    <div class="ny2027-brand">
+      — <span style="color:#22c55e;">Extrasalary</span><span style="color:#ef4444;">Dotcom</span> परिवार
+    </div>
+    <button id="ny2027-btn">धन्यवाद! आगे बढ़ें</button>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const overlay = document.getElementById("ny2027-overlay");
+    const closeBtn = document.getElementById("ny2027-close");
+    const okBtn = document.getElementById("ny2027-btn");
+    let popupShown = false;
+
+    // पेज पर कहीं भी पहली बार क्लिक करने पर पॉप-अप खुलेगा
+    document.addEventListener("click", function () {
+      if (!popupShown) {
+        overlay.style.display = "flex";
+        popupShown = true;
+      }
+    });
+
+    // पॉप-अप बंद करने का फंक्शन
+    function closePopup(e) {
+      e.stopPropagation();
+      overlay.style.display = "none";
+    }
+
+    closeBtn.addEventListener("click", closePopup);
+    okBtn.addEventListener("click", closePopup);
+
+    // बाहर काले हिस्से पर क्लिक करने से भी बंद हो जाए
+    overlay.addEventListener("click", function (e) {
+      if (e.target === overlay) {
+        overlay.style.display = "none";
+      }
+    });
+  });
+</script>
+<!-- Happy New Year 2027 Click Popup End -->
 </body>
 </html>
