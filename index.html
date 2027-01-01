@@ -2397,157 +2397,134 @@
         }
       }
     });
-  </script>
-<!-- Year-Round Professional Smart Announcement Bar Start -->
+  </script><!-- Top Professional Smart Announcement Bar Start -->
 <style>
-  #ex-smart-bar {
-    position: fixed;
-    bottom: 16px;
-    right: 16px;
-    left: 16px;
-    max-width: 680px;
-    margin: 0 auto;
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-    border: 1px solid #334155;
-    border-left: 4px solid #22c55e;
-    border-radius: 12px;
-    padding: 12px 16px;
+  #ex-top-bar {
+    width: 100%;
+    background: linear-gradient(90deg, #0b1120 0%, #1e293b 50%, #0b1120 100%);
+    border-bottom: 1px solid #334155;
+    padding: 8px 16px;
     color: #f8fafc;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-    z-index: 9999;
+    justify-content: center;
+    gap: 14px;
     font-family: system-ui, -apple-system, sans-serif;
-    transition: all 0.4s ease;
-    animation: exSlideUp 0.5s ease-out, exPulseBorder 3.5s ease-in-out 1;
+    font-size: 13px;
+    position: relative;
+    z-index: 10000;
+    box-sizing: border-box;
+    animation: exTopGlow 3.5s ease-in-out 1;
   }
 
-  @keyframes exSlideUp {
-    from { transform: translateY(30px); opacity: 0; }
-    to { transform: translateY(0); opacity: 1; }
+  @keyframes exTopGlow {
+    0%, 100% { border-bottom-color: #334155; }
+    50% { border-bottom-color: #22c55e; box-shadow: 0 2px 15px rgba(34, 197, 94, 0.35); }
   }
 
-  @keyframes exPulseBorder {
-    0%, 100% { box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); }
-    50% { box-shadow: 0 0 22px rgba(34, 197, 94, 0.55); border-color: #22c55e; }
-  }
-
-  .ex-bar-left {
+  .ex-top-content {
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-size: 13.5px;
-    line-height: 1.4;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
   }
 
   .ex-live-dot {
-    width: 9px;
-    height: 9px;
+    width: 8px;
+    height: 8px;
     background: #22c55e;
     border-radius: 50%;
-    flex-shrink: 0;
+    display: inline-block;
     box-shadow: 0 0 8px #22c55e;
-  }
-
-  .ex-bar-title {
-    font-weight: 700;
-    color: #fbbf24;
-    display: block;
-    font-size: 13px;
-  }
-
-  .ex-bar-sub {
-    color: #cbd5e1;
-    font-size: 12.5px;
-  }
-
-  .ex-bar-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
     flex-shrink: 0;
   }
 
-  .ex-bar-cta {
+  #ex-dynamic-greet {
+    font-weight: 600;
+    color: #fbbf24;
+  }
+
+  .ex-top-sep {
+    color: #475569;
+  }
+
+  .ex-top-sub {
+    color: #cbd5e1;
+  }
+
+  .ex-top-cta {
     background: #10b981;
     color: #ffffff;
     text-decoration: none;
-    padding: 7px 13px;
-    border-radius: 7px;
-    font-size: 12.5px;
+    padding: 4px 11px;
+    border-radius: 6px;
+    font-size: 12px;
     font-weight: 600;
     white-space: nowrap;
     transition: background 0.2s;
   }
 
-  .ex-bar-cta:hover {
+  .ex-top-cta:hover {
     background: #059669;
   }
 
   #ex-bar-close {
-    background: rgba(255, 255, 255, 0.08);
+    position: absolute;
+    right: 12px;
+    background: transparent;
     border: none;
     color: #94a3b8;
-    width: 26px;
-    height: 26px;
-    border-radius: 6px;
-    font-size: 16px;
+    font-size: 18px;
     cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    line-height: 1;
+    padding: 2px 6px;
   }
 
   #ex-bar-close:hover {
     color: #ef4444;
-    background: rgba(239, 68, 68, 0.15);
   }
 
-  @media (max-width: 540px) {
-    #ex-smart-bar {
-      flex-direction: column;
-      align-items: flex-start;
-      bottom: 10px;
-      left: 10px;
-      right: 10px;
+  @media (max-width: 640px) {
+    #ex-top-bar {
+      padding: 8px 32px 8px 12px;
+      font-size: 12px;
     }
-    .ex-bar-actions {
-      width: 100%;
-      justify-content: space-between;
+    .ex-top-sep, .ex-top-sub {
+      display: none;
     }
   }
 </style>
 
-<div id="ex-smart-bar">
-  <div class="ex-bar-left">
+<div id="ex-top-bar">
+  <div class="ex-top-content">
     <span class="ex-live-dot"></span>
-    <div>
-      <span class="ex-bar-title" id="ex-dynamic-greet">Welcome to ExtrasalaryDotcom Store</span>
-      <span class="ex-bar-sub">
-        ⚡ Instant Digital Delivery • Ready-to-Use Trading Trackers &amp; Blueprints
-      </span>
-    </div>
-  </div>
-  <div class="ex-bar-actions">
-    <a href="https://www.exsalary.com" target="_blank" rel="noopener" class="ex-bar-cta">
+    <span id="ex-dynamic-greet">Welcome Traders!</span>
+    <span class="ex-top-sep">|</span>
+    <span class="ex-top-sub">⚡ Instant Digital Delivery</span>
+    <a href="https://www.exsalary.com" target="_blank" rel="noopener" class="ex-top-cta">
       Free Tools &amp; Blog ↗
     </a>
-    <button id="ex-bar-close" title="Close">&times;</button>
   </div>
+  <button id="ex-bar-close" title="Close">&times;</button>
 </div>
 
 <script>
   document.addEventListener("DOMContentLoaded", function () {
+    const topBar = document.getElementById("ex-top-bar");
     const greetEl = document.getElementById("ex-dynamic-greet");
-    const barEl = document.getElementById("ex-smart-bar");
     const closeBtn = document.getElementById("ex-bar-close");
 
-    // समय और दिन के हिसाब से ऑटोमैटिक प्रोफेशनल मैसेज (पूरे 365 दिन चलेगा)
+    // इस बार को पेज में सबसे ऊपर (Header से पहले) ऑटोमैटिक सेट करेगा
+    if (topBar && document.body) {
+      document.body.insertBefore(topBar, document.body.firstChild);
+    }
+
+    // समय और दिन के हिसाब से ऑटोमैटिक प्रोफेशनल मैसेज
     const now = new Date();
     const hour = now.getHours();
-    const day = now.getDay(); // 0 = Sunday, 6 = Saturday
+    const day = now.getDay();
     let greeting = "Welcome Traders!";
 
     if (hour >= 5 && hour < 12) {
@@ -2563,16 +2540,16 @@
     }
 
     if (greetEl) {
-      greetEl.innerHTML = greeting + ' | <span style="color:#22c55e;">Extrasalary</span><span style="color:#ef4444;">Dotcom</span>';
+      greetEl.innerHTML = greeting;
     }
 
-    if (closeBtn && barEl) {
+    if (closeBtn && topBar) {
       closeBtn.addEventListener("click", function () {
-        barEl.style.display = "none";
+        topBar.style.display = "none";
       });
     }
   });
 </script>
-<!-- Year-Round Professional Smart Announcement Bar End -->
+<!-- Top Professional Smart Announcement Bar End -->
 </body>
 </html>
