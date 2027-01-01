@@ -2551,5 +2551,236 @@
   });
 </script>
 <!-- Top Professional Smart Announcement Bar End -->
+  <!-- Personalized Name + Time + Voice Greeting Widget Start -->
+<style>
+  #ex-wish-card {
+    max-width: 460px;
+    margin: 20px auto;
+    background: linear-gradient(145deg, #0f172a, #1e293b);
+    border: 2px solid #22c55e;
+    border-radius: 16px;
+    padding: 24px 20px;
+    text-align: center;
+    color: #ffffff;
+    font-family: system-ui, -apple-system, sans-serif;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+  }
+
+  .ex-wish-brand {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+
+  #ex-wish-heading {
+    font-size: 24px;
+    color: #fbbf24;
+    margin: 8px 0;
+    line-height: 1.3;
+  }
+
+  #ex-wish-sub {
+    font-size: 14px;
+    color: #cbd5e1;
+    margin-bottom: 18px;
+  }
+
+  .ex-input-group {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+
+  #ex-user-name {
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #475569;
+    background: #0b1120;
+    color: #ffffff;
+    font-size: 15px;
+    width: 65%;
+    outline: none;
+  }
+
+  #ex-user-name:focus {
+    border-color: #22c55e;
+  }
+
+  #ex-save-btn {
+    background: #22c55e;
+    color: #052e16;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  #ex-save-btn:hover {
+    background: #16a34a;
+    color: #ffffff;
+  }
+
+  .ex-action-btns {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+
+  .ex-speak-btn {
+    background: #334155;
+    color: #f8fafc;
+    border: 1px solid #475569;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .ex-wa-btn {
+    background: #10b981;
+    color: #ffffff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .ex-change-name {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 12px;
+    color: #94a3b8;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+</style>
+
+<div id="ex-wish-card">
+  <div class="ex-wish-brand">
+    <span style="color:#22c55e;">Extrasalary</span><span style="color:#ef4444;">Dotcom</span> Special Greeting
+  </div>
+
+  <div id="ex-sender-tag" style="font-size:13px; color:#38bdf8; margin-bottom:4px;"></div>
+  <h2 id="ex-wish-heading">नमस्ते! आपका स्वागत है</h2>
+  <p id="ex-wish-sub">अपना नाम लिखें और पाएं पर्सनल वॉइस ग्रीटिंग</p>
+
+  <div class="ex-input-group" id="ex-name-form">
+    <input type="text" id="ex-user-name" placeholder="यहाँ अपना नाम लिखें..." maxlength="25" />
+    <button id="ex-save-btn">देखें ✨</button>
+  </div>
+
+  <div class="ex-action-btns" id="ex-after-actions" style="display:none;">
+    <button class="ex-speak-btn" id="ex-replay-voice">🔊 फिर से सुनें</button>
+    <button class="ex-wa-btn" id="ex-share-wa">📲 अपने नाम से WhatsApp पर भेजें</button>
+  </div>
+
+  <span class="ex-change-name" id="ex-reset-name" style="display:none;">नाम बदलें</span>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const headingEl = document.getElementById("ex-wish-heading");
+    const subEl = document.getElementById("ex-wish-sub");
+    const senderTag = document.getElementById("ex-sender-tag");
+    const nameForm = document.getElementById("ex-name-form");
+    const nameInput = document.getElementById("ex-user-name");
+    const saveBtn = document.getElementById("ex-save-btn");
+    const actionsDiv = document.getElementById("ex-after-actions");
+    const replayBtn = document.getElementById("ex-replay-voice");
+    const waBtn = document.getElementById("ex-share-wa");
+    const resetBtn = document.getElementById("ex-reset-name");
+
+    // URL से भेजने वाले का नाम चेक करें (जैसे ?from=Prem)
+    const urlParams = new URLSearchParams(window.location.search);
+    const senderName = urlParams.get("from");
+    if (senderName) {
+      senderTag.textContent = "🎁 " + decodeURIComponent(senderName) + " की तरफ़ से आपके लिए खास संदेश:";
+    }
+
+    // समय के अनुसार ग्रीटिंग तय करें
+    function getTimeGreeting() {
+      const hr = new Date().getHours();
+      if (hr >= 5 && hr < 12) return { icon: "☀️", text: "Good Morning", msg: "आपका आज का दिन शुभ और लाभदायक हो!" };
+      if (hr >= 12 && hr < 17) return { icon: "🌤️", text: "Good Afternoon", msg: "दोपहर की हार्दिक शुभकामनाएँ!" };
+      if (hr >= 17 && hr < 21) return { icon: "🌆", text: "Good Evening", msg: "आपकी शाम खुशियों भरी हो!" };
+      return { icon: "🌙", text: "Good Night", msg: "शुभ रात्रि! कल एक नई शुरुआत के लिए तैयार रहें।" };
+    }
+
+    // ब्राउज़र की आवाज़ से नाम बोलने का फंक्शन
+    function speakGreeting(userName, greetText) {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(greetText + " " + userName + ". Welcome to Extrasalary Dotcom.");
+        utter.lang = "en-IN";
+        utter.rate = 0.95;
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    function showPersonalizedWish(name, shouldSpeak) {
+      const g = getTimeGreeting();
+      headingEl.textContent = g.icon + " " + g.text + ", " + name + "!";
+      subEl.textContent = g.msg;
+      nameForm.style.display = "none";
+      actionsDiv.style.display = "flex";
+      resetBtn.style.display = "inline-block";
+      if (shouldSpeak) {
+        speakGreeting(name, g.text);
+      }
+    }
+
+    // पहले से सेव नाम चेक करें
+    let savedName = localStorage.getItem("ex_visitor_name");
+    if (savedName) {
+      showPersonalizedWish(savedName, false);
+    }
+
+    saveBtn.addEventListener("click", function () {
+      const val = nameInput.value.trim();
+      if (!val) {
+        nameInput.focus();
+        return;
+      }
+      localStorage.setItem("ex_visitor_name", val);
+      savedName = val;
+      showPersonalizedWish(val, true);
+    });
+
+    replayBtn.addEventListener("click", function () {
+      if (savedName) {
+        speakGreeting(savedName, getTimeGreeting().text);
+      }
+    });
+
+    // अपने नाम वाला वायरल WhatsApp लिंक बनाएं
+    waBtn.addEventListener("click", function () {
+      if (!savedName) return;
+      const g = getTimeGreeting();
+      const baseUrl = window.location.origin + window.location.pathname;
+      const shareUrl = baseUrl + "?from=" + encodeURIComponent(savedName);
+      const waText = g.icon + " *" + savedName + "* ने आपके लिए एक खास *" + g.text + "* वॉइस कार्ड भेजा है! 👇\n" + shareUrl;
+      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(waText), "_blank");
+    });
+
+    resetBtn.addEventListener("click", function () {
+      localStorage.removeItem("ex_visitor_name");
+      nameInput.value = "";
+      nameForm.style.display = "flex";
+      actionsDiv.style.display = "none";
+      resetBtn.style.display = "none";
+      headingEl.textContent = "नमस्ते! आपका स्वागत है";
+      subEl.textContent = "अपना नाम लिखें और पाएं पर्सनल वॉइस ग्रीटिंग";
+    });
+  });
+</script>
+<!-- Personalized Name + Time + Voice Greeting Widget End -->
 </body>
 </html>
